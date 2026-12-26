@@ -2,7 +2,7 @@
   "author": "",
   "link": "op27.github.io/yemen-displacement-map",
   "created": "Data retrieved 26 December 2026 (UTC).",
-  "sources": "IOM DTM Yemen, Rapid Displacement Tracking, 1 January–{{ n.last_day }} 2026, on HDX (CC BY); based on OCHA Financial Tracking Service (FTS), {{ n.funding_day }} 2026, fts.unocha.org/plans/1520/summary; European Commission (DG ECHO), Yemen page, 2 December 2026 (CC BY 4.0); FEWS NET, Yemen Key Message Update, November 2026. Governorates: geoBoundaries, © OpenStreetMap contributors (ODbL). Countries: Natural Earth.",
+  "sources": "IOM DTM Yemen, Rapid Displacement Tracking, 1 January–{{ n.last_day }} 2026, on HDX (CC BY); based on OCHA Financial Tracking Service (FTS), {{ n.funding_day }} 2026, fts.unocha.org/plans/1520/summary; European Commission (DG ECHO), Yemen page, 2 December 2026 (CC BY 4.0); FEWS NET, Yemen Key Message Update, November 2026; Yemen: Population Estimates 2025, Population Taskforce (CSO, UNFPA, IOM, OCHA), on HDX (CC BY). Governorates: geoBoundaries, © OpenStreetMap contributors (ODbL). Countries: Natural Earth.",
   "notices": "",
   "disclaimer": "The boundaries and names shown do not imply official endorsement or acceptance.",
   "independent": "Independent product based on open data; not a United Nations publication.",

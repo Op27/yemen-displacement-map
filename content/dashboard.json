@@ -10,10 +10,12 @@
     {"value": "{{ n.funded_r }}%", "label": "of the 2026 response plan is funded (OCHA FTS)"}
   ],
   "curve": {"title": "Nine in ten of these households were displaced after {{ n.turn_day }}", "sub": "Households displaced at least once since 1 January 2026, by date of displacement"},
-  "weekly": {"title": {"into": "The worst week was {{ n.peak_week }}. Arrivals: Ta'iz first, then Lahj and Aden", "from": "The worst week was {{ n.peak_week }}. Departures: Ta'iz first, then Lahj and Ta'iz"}, "sub": "Households by week of displacement. Select a week",
+  "weekly": {"title": {"into": "The worst week was {{ n.peak_week }}. Arrivals: Ta'iz first, then Lahj and Aden", "from": "The worst week was {{ n.peak_week }}. Departures: Ta'iz, then more from Lahj"}, "sub": "Households by week of displacement. Select a week",
              "note": "Reports come in late, so the most recent weeks are likely to rise."},
   "map": {"title": "Where people moved, week by week", "into": "Arrived in", "from": "Left from", "nocover": "Arrivals not tracked here", "rest": "Other governorates", "note": "Totals by governorate, not places. Arrivals include moves within a governorate. The map shows governorates with at least 1% of the week's households."},
-  "totals": {"title": "More than eight in ten households moved into or within Ta'iz, Lahj and Aden", "sub": "Households displaced at least once, 1 January–{{ n.last_day }} 2026. About half ({{ n.within }}%) stayed within their own governorate"},
+  "totals": {"title": "More than eight in ten households moved into or within Ta'iz, Lahj and Aden", "sub": "Households displaced at least once since 1 January 2026. About half ({{ n.within }}%) stayed in their own governorate"},
+  "rates": {"title": "Relative to population, Lahj and Aden have the most displaced households", "sub": "Households displaced into or within each governorate, per 1,000 residents",
+            "note": "Residents are 2025 estimates for whole governorates. IOM's tracking covers only part of some, so their true rates may be higher. The other {{ n.rate_low }} governorates covered are below 1."},
   "displaced": {"title": "Shelter is the need reported most", "sub": "Share of the displaced households by need, 1 January–{{ n.last_day }} 2026 (IOM)"},
   "funding": {"title": "A quarter of the plan is funded. For shelter it is {{ n.shelter_pct }}%", "sub": "Share of the 2026 response plan received by sector, {{ n.funding_day }} 2026. Sectors asking for at least $40 million",
               "note": "The whole plan asks for ${{ n.required_bn }} billion and has received ${{ n.funded_m }} million, which leaves ${{ n.gap_bn }} billion. Money not yet tied to one sector is in the total only."},
@@ -29,6 +31,7 @@
     ["Displaced in all", "{{ n.idps_m }} million", "European Commission", "Yemen", "2026, all years together", "idps_total"],
     ["People in need", "{{ n.need_m }} million", "Response plan 2026, quoted by the European Commission", "Yemen", "2026", "people_need"],
     ["Acute food insecurity", "{{ n.food_m }} million", "Response plan 2026, quoted by the European Commission", "Yemen", "2026", "food_insecure"],
+    ["Residents", "{{ n.pop_m }} million", "Population Taskforce (CSO, UNFPA, IOM, OCHA)", "Yemen", "2025, estimate", "population"],
     ["Response plan funded", "{{ n.funded_pct }}%", "OCHA Financial Tracking Service", "Yemen", "{{ n.funding_day }}", "fts"]
   ],
   "methods": {"rows": [
@@ -38,6 +41,7 @@
     ["Needs", "IOM's file counts every household under exactly one need.", []],
     ["Second count", "The Yemeni government's Executive Unit for displacement camps published a separate count for 1–18 September: {{ n.unit_total }} families. IOM's file has {{ n.iom18_total }} households for the same days. Ta'iz ({{ n.unit_taiz }} and {{ n.iom18_taiz }}) and Lahj ({{ n.unit_lahj }} and {{ n.iom18_lahj }}) are close; Aden is not ({{ n.unit_aden }} and {{ n.iom18_aden }}). The report does not say how the Unit counts.", [["Anadolu Agency on ANews, 20 September 2026", "https://www.anews.com.tr/middle-east/2026/09/20/nearly-147000-yemenis-displaced-in-september-amid-escalating-fighting-government-says"]]],
     ["Funding", "OCHA's plan page: money received plus transfers within the plan, less money moved out.", [["FTS plan page", "https://fts.unocha.org/plans/1520/summary"]]],
+    ["Population", "Residents per governorate are 2025 estimates, projected from the 2004 census and made for humanitarian planning. They include people displaced before 2025. They cover whole governorates, while IOM's tracking covers only part of some, so read the rates as a rough guide.", [["Yemen: Population Estimates on HDX", "https://data.humdata.org/dataset/yemen-population-estimates"]]],
     ["Boundaries", "Governorates from OpenStreetMap (2017) through geoBoundaries. They differ in places from OCHA's own.", [["geoBoundaries", "https://www.geoboundaries.org/"]]],
     ["Not shown", "Front lines, areas of control, districts, routes, sites for displaced people and personal data.", []],
     ["Code", "Scripts, tables and maps for this page.", [["github.com/Op27/yemen-displacement-map", "https://github.com/Op27/yemen-displacement-map"]]]

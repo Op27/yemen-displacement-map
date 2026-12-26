@@ -1,6 +1,6 @@
 """Displacement by date, governorate, reason and need, from IOM's weekly file.
 
-Input : data/source/*.xlsx      newest "DTM Yemen Displacement Tracking" file, saved by hand from HDX (CC BY)
+Input : data/source/iom-yemen-dtm*.xlsx      newest "DTM Yemen Displacement Tracking" file, saved by hand from HDX (CC BY)
         outputs/tables/households_by_week.csv, governorates_by_week.csv     IOM's published summaries (script 02)
         data/processed/executive_unit_sept2026.csv      the Yemeni government's separate count for 1-18 September, typed in from the news report
 Output: outputs/tables/displaced_by_week.csv      week of displacement, direction (into, from), governorate, households
@@ -33,7 +33,7 @@ NEEDS = {"Shelter": "Shelter", "Food Assistance": "Food", "Financial Support": "
          "Livelihood": "Livelihood", "Health Service": "Health", "Water": "Water", "Sanitation and Hygien": "Sanitation", "Education": "Education"}
 
 if __name__ == "__main__":
-    files = sorted(SRC.glob("*.xlsx"), key=lambda p: p.stat().st_mtime)
+    files = sorted(SRC.glob("iom-yemen-dtm*.xlsx"), key=lambda p: p.stat().st_mtime)
     if not files:
         raise SystemExit("no IOM file in data/source/: the tables from the last run are kept")
     name = importlib.import_module("02_iom_weekly").NAMES

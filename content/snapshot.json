@@ -13,6 +13,7 @@
   "famine": {"title": "Ta'iz City faces a risk of Famine (IPC Phase 5).", "text": "A warning for February to May 2027 if siege conditions tighten and last, not a finding that Famine is taking place (FEWS NET, European Commission)."},
   "map_title": "More than eight in ten households moved into or within Ta'iz, Lahj and Aden",
   "map_sub": "Households displaced into or within each governorate since 1 January. {{ n.outside }} more were in Hadramawt and Al Maharah, east of this map. Most came from Ta'iz ({{ n.from_taiz }}%), Lahj ({{ n.from_lahj }}%) and Al Hodeidah ({{ n.from_hodeidah }}%)",
+  "map_rate": "Per 1,000 residents: Lahj {{ n.rate_lahj }}, Aden {{ n.rate_aden }}, Ta'iz {{ n.rate_taiz }} households (2025 population estimates)",
   "nocover": "Arrivals not tracked here",
   "curve_title": "Nine in ten were displaced after {{ n.turn_day }}",
   "curve_sub": "Households displaced at least once since 1 January 2026, by date of displacement (IOM)",
@@ -22,5 +23,5 @@
   "weekly_sub": "Households by week of displacement (IOM). Weeks are marked by their last day. The most recent weeks are likely to rise",
   "need_title": "Shelter is the need reported most",
   "need_sub": "Share of the displaced households by need (IOM)",
-  "notes": "Not a national total: IOM's tracking covers only the southern areas run by the Internationally Recognized Government. {{ n.conflict }}% of the households moved for conflict reasons. People are households times six, as in IOM's reports. The figures count movements, not people displaced today. Governorate figures are totals, not places."
+  "notes": "Not a national total: IOM's tracking covers only the southern areas run by the Internationally Recognized Government. {{ n.conflict }}% of the households moved for conflict reasons. People are households times six, as in IOM's reports. The figures count movements, not people displaced today. Governorate figures are totals, not places. Residents are estimates for whole governorates; IOM's tracking covers only part of some, so their true rates may be higher."
 }

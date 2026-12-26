@@ -96,6 +96,7 @@ def numbers() -> dict:
     why = pd.read_csv(TAB / "displaced_by_reason.csv").set_index("reason")["households"]
     one = pd.read_csv(TAB / "displaced_total.csv").iloc[0]
     two = pd.read_csv(TAB / "second_count.csv").set_index("governorate").astype("Int64")      # 1-18 September, two counts side by side
+    rate = pd.read_csv(TAB / "households_per_1000_residents.csv").set_index("governorate")["rate"]
     f = pd.read_csv(TAB / "funding.csv").set_index("sector")
     hf = pd.read_csv(PROC / "humanitarian_figures.csv").set_index("key")
     q = lambda key: float(hf.loc[key, "value"])  # noqa: E731
@@ -120,12 +121,13 @@ def numbers() -> dict:
         **{f"to_{c}": r(pct(totals["into"][g])) for g, c in CLASS.items()}, "from_taiz": r(pct(totals["from"]["Ta'iz"])), "from_lahj": r(pct(totals["from"]["Lahj"])), "from_hodeidah": r(pct(totals["from"]["Al Hodeidah"])),
         "need_shelter": r(pct(need["Shelter"])), "need_food": r(pct(need["Food"])), "need_money": r(pct(need["Financial support"])),
         **{f"{who}_{key}": r(two.loc[g, col]) for who, col in (("unit", "families_executive_unit"), ("iom18", "households_iom")) for key, g in (("total", "Total"), ("taiz", "Ta'iz"), ("lahj", "Lahj"), ("aden", "Aden"))},
+        "pop_m": f"{q('population') / 1e6:.1f}", **{f"rate_{c}": r(rate[g]) for g, c in CLASS.items()}, "rate_low": ("no", "one", "two", "three", "four", "five", "six")[int((rate < 1).sum())],
         "sum_weekly": r(first["households_in_week"].sum()), "first_turn": r(first.loc[first.week_end == TURN, "households_since_1_jan"].iloc[0]), "files": str(len(first)),
         "funded_pct": f"{tot.funded_pct:.1f}", "funded_r": r(tot.funded_pct), "required_bn": f"{tot.required_musd / 1000:.2f}", "funded_m": r(tot.funded_musd), "gap_bn": f"{(tot.required_musd - tot.funded_musd) / 1000:.1f}",
         "funding_day": day(tot.as_of), "shelter_pct": r(f.loc["Shelter and NFI", "funded_pct"]), "nutrition_pct": r(f.loc["Nutrition", "funded_pct"]),
         "need_m": f"{q('people_need') / 1e6:.1f}", "food_m": f"{q('food_insecure') / 1e6:.1f}", "idps_m": f"{q('idps_total') / 1e6:.1f}", "fews": r(q("displaced_fews")), "echo": r(q("displaced_echo")),
         "raw": {"weeks": weeks, "totals": totals, "uncovered": sorted(gt[~gt.covered & (gt.direction == "into")].governorate), "first": first, "two": two,
-                "needs": short_list([(g, pct(v)) for g, v in need.items()], 5), "lists": {way: short_list(list(x.items()), 7) for way, x in totals.items()},
+                "rates": [{"name": g, "value": v} for g, v in rate.items() if v >= 1], "needs": short_list([(g, pct(v)) for g, v in need.items()], 5), "lists": {way: short_list(list(x.items()), 7) for way, x in totals.items()},
                 "sectors": [{"name": s, "required": x.required_musd, "funded": x.funded_musd, "pct": x.funded_pct} for s, x in f.drop(index="Total").sort_values("funded_pct").iterrows()],
                 "quoted": hf.astype(object).where(hf.notna(), "").to_dict("index")},
     }

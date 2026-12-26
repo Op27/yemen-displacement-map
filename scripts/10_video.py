@@ -57,7 +57,7 @@ def draw(tmp, n):
             "weeks": [m.draw(1080, 640, {g: v for g, v in weeks[i]["into"].items() if v >= weeks[i]["week"] / 100}, bbox=(42.0, 12.3, 46.4, 14.8), unit=2.3, furniture=False) for i in shown]}
     pdf = pathlib.Path(tmp) / "frames.pdf"
     R.to_pdf(R.render("video.html.j2", "video", n=n, maps=maps, curves=[curve(i) for i in steps], weeks=[weeks[i] for i in shown], sectors=R.sectors(n),
-                      columns=[R.columns(weeks, "into", 1012, 330, unit=2.0, upto=i, every=6) for i in shown], shot=V.screenshot(R.ROOT / "outputs" / "dashboard" / "index.html", R.BROWSERS, (1000, 960))), pdf)
+                      columns=[R.columns(weeks, "into", 1012, 330, unit=2.0, upto=i, every=6) for i in shown], shot=V.screenshot(R.ROOT / "outputs" / "dashboard" / "index.html", R.BROWSERS, (1000, 902))), pdf)
     count = R.to_png(pdf, f"{tmp}/f{{i}}.png", 96)
     assert count == sum(pages.values()), f"{count} pages instead of {sum(pages.values())}: a scene runs over its page"
     return pages, [np.asarray(Image.open(f"{tmp}/f{i + 1}.png").convert("RGB").resize((V.W, V.H))) for i in range(count)]

@@ -14,6 +14,7 @@ button, th { font: inherit; } button { cursor: pointer; border: 0; }
 .kf { padding: 12px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); } .kf > div { flex: 1 1 0; }
 .cover { font-size: 13px; color: var(--ink-2); padding: 7px 0 0; margin-bottom: 16px; }
 .grid2 { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; } .grid2.even { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
 .slim { display: none; } [hidden] { display: none; } section { margin-bottom: 10px; }
 .gap { height: 14px; }
 .row2 { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; margin-bottom: 8px; }
@@ -34,7 +35,7 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; } .t th { b
 .refs { border-top: 1px solid var(--rule); margin-top: 22px; padding: 10px 0 12px; font-size: 12.5px; line-height: 1.4; color: var(--ink-2); } .refs h2 { font-size: 12.5px; margin-bottom: 2px; } .refs summary { cursor: pointer; padding: 5px 0; color: var(--blue-dark); } .refs details[open] { padding-bottom: 12px; } .refs .note { margin: 0 0 6px; } .refs table.t { font-size: 12.5px; max-width: 980px; }
 @media (prefers-reduced-motion: reduce) { .m-gov, .wbars .row i { transition: none; } }
 @media (max-width: 860px) { .band .meta { display: none; } .band h1 { font-size: 22px; } .grid2, .grid2.even { grid-template-columns: minmax(0, 1fr); } .kf { flex-wrap: wrap; gap: 12px 0; } .kf > div, .kf > div:first-child { flex: 1 1 45%; padding: 0 10px 0 0; border: 0; } .kf b { font-size: 24px; }
-  .wide { display: none; } .slim { display: block; } svg.map text { font-size: 15px; } svg.map .t-num { font-size: 18px; transform: translateY(3px); } svg.map .t-water { font-size: 11px; } svg.map [data-name="Al Hodeidah"], svg.map [data-num="Al Hodeidah"] { font-size: 12.5px; }
+  .pair { grid-template-columns: minmax(0, 1fr); } .wide { display: none; } .slim { display: block; } svg.map text { font-size: 15px; } svg.map .t-num { font-size: 18px; transform: translateY(3px); } svg.map .t-water { font-size: 11px; } svg.map [data-name="Al Hodeidah"], svg.map [data-num="Al Hodeidah"] { font-size: 12.5px; }
   .m { grid-template-columns: minmax(0, 1fr); gap: 2px; } .m > span { margin-bottom: 12px; } .need > div { grid-template-columns: 128px 1fr; } .need b { font-size: 21px; } .fund { grid-template-columns: 1fr; row-gap: 2px; } .fund .row { margin-bottom: 7px; }
   .q thead { display: none; } .q tr { display: grid; grid-template-columns: 1fr auto; padding: 6px 0; border-bottom: 1px solid var(--line); } .q td { border: 0; padding: 1px 0; } .q td:nth-child(n+3) { grid-column: 1 / 3; } .q .again { font-size: inherit; } }
 </style></head><body><div class="app" id="app">
@@ -55,7 +56,8 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; } .t th { b
       <div class="key" style="margin-top:8px"><span><i class="rest"></i>{{ c.map.rest }}</span><span><i class="no"></i>{{ c.map.nocover }}</span></div>
       <div class="wbars" id="wbars"></div><p class="note" style="margin-top:4px">{{ c.map.note }}</p></div>
   </div>
-  <div class="gap"></div>{{ p.sec(c.totals.title, c.totals.sub) }}<div class="grid2 even">{% for way in ["into", "from"] %}<div><h3 style="margin-bottom:6px">{{ c.map[way] }}</h3><div class="bars">{% for x in n.raw.lists[way] %}<span class="lab">{{ x.name }}</span>{{ p.bar(classes.get(x.name, "rest"), x.value, n.raw.lists[way][0].value, x.value|nf, 74) }}{% endfor %}</div></div>{% endfor %}</div>
+  <div class="gap"></div><div class="grid2"><div>{{ p.sec(c.totals.title, c.totals.sub) }}<div class="pair">{% for way in ["into", "from"] %}<div><h3 style="margin-bottom:6px">{{ c.map[way] }}</h3><div class="bars">{% for x in n.raw.lists[way] %}<span class="lab">{{ x.name }}</span>{{ p.bar(classes.get(x.name, "rest"), x.value, n.raw.lists[way][0].value, x.value|nf, 66) }}{% endfor %}</div></div>{% endfor %}</div></div>
+    <div>{{ p.sec(c.rates.title, c.rates.sub) }}<div class="bars">{% for x in n.raw.rates %}<span class="lab">{{ x.name }}</span>{{ p.bar(classes.get(x.name, "rest"), x.value, n.raw.rates[0].value, x.value|r0, 84) }}{% endfor %}</div><p class="note">{{ c.rates.note }}</p></div></div>
   </section>
 
   <section id="s1" role="tabpanel" aria-labelledby="t1" hidden><div class="grid2 even">

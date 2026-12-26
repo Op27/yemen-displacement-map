@@ -1,7 +1,7 @@
 """Every number used in the products, set against its source, and a search for numbers that are in no row.
 
 Input : outputs/tables/*.csv, data/processed/humanitarian_figures.csv,
-        data/source/*.xlsx (IOM's weekly file) and data/raw/*.html (the saved source pages), when present,
+        data/source/*.xlsx (IOM's weekly file and the population estimates) and data/raw/*.html (the saved source pages), when present,
         outputs/dashboard/index.html, outputs/maps/snapshot_a3.pdf, content/video.json
 Output: outputs/tables/numbers_check.csv  (figure, shown_as, our_value, source_value, source_url, match, note)
 
@@ -30,6 +30,7 @@ import report_lib as R  # noqa: E402
 RAW = R.ROOT / "data" / "raw"
 HDX = "https://data.humdata.org/dataset/yemendisplacement-daily-tracking-idps-returnees-iom-dtm_2026"
 FTS = "https://fts.unocha.org/plans/1520/summary"
+POP = "https://data.humdata.org/dataset/yemen-population-estimates"
 UNIT = "https://www.anews.com.tr/middle-east/2026/09/20/nearly-147000-yemenis-displaced-in-september-amid-escalating-fighting-government-says"
 # words that must be on the saved source page: (figure key, file, phrase)
 PHRASES = [("people_need", "echo_yem.html", "22.3 million people"), ("food_insecure", "echo_yem.html", "18.3 million people"), ("idps_total", "echo_yem.html", "estimated 5.2 million internally displaced"),
@@ -38,7 +39,7 @@ UNIT_PAGE = "anews_sep20.html"
 MONTH = "|".join(R.MONTHS)
 # numbers that are not figures: dates, axis marks, scale bar, classification names, licences, thresholds named in the text
 DATES = rf"\b\d{{1,2}}(?:–\d{{1,2}})? (?:{MONTH}|(?:{'|'.join(m[:3] for m in R.MONTHS)})\b)(?: ?[–-] ?\d{{1,2}} (?:{MONTH}))?(?: 20\d\d)?|(?:{MONTH}) 20\d\d|\b20\d\d\b"
-PLAIN = [r"https?://\S+|fts\.unocha\.org\S*|op27\.github\.io\S*|github\.com/\S*", r"4\.0", r"Phase 5", r"100 km", r"at least \$40 million", r"\b(?:0|4,000|8,000|12,000|20,000|40,000|60,000|80,000)\b(?=\s|$)"]
+PLAIN = [r"https?://\S+|fts\.unocha\.org\S*|op27\.github\.io\S*|github\.com/\S*", r"4\.0", r"Phase 5", r"100 km", r"1,000 residents", r"below 1\b", r"at least \$40 million", r"\b(?:0|4,000|8,000|12,000|20,000|40,000|60,000|80,000)\b(?=\s|$)"]
 
 
 def page_text(path, drop=r"(?!)") -> str:
@@ -53,7 +54,7 @@ PCODE = {"YE11": "Ibb", "YE12": "Abyan", "YE13": "Sana'a City", "YE14": "Al Bayd
 
 def second_count() -> dict | None:
     """Households by (week, direction, governorate), by need and by reason, straight from IOM's file."""
-    files = sorted((R.ROOT / "data" / "source").glob("*.xlsx"), key=lambda p: p.stat().st_mtime)
+    files = sorted((R.ROOT / "data" / "source").glob("iom-yemen-dtm*.xlsx"), key=lambda p: p.stat().st_mtime)
     if not files:
         return None
     warnings.filterwarnings("ignore")
@@ -76,6 +77,18 @@ def second_count() -> dict | None:
         for i, name in needs.items():
             out["need"][name] += int(r_[i] or 0)
     return out
+
+
+def population() -> dict | None:
+    """Residents by governorate, summed by P-code straight from the population file."""
+    files = sorted((R.ROOT / "data" / "source").glob("yem_population_projection_2025*.xlsx"))
+    if not files:
+        return None
+    out = Counter()
+    for r_ in openpyxl.load_workbook(files[-1], read_only=True, data_only=True)["Population 2025 SAAD"].iter_rows(min_row=4, values_only=True):
+        if str(r_[1]) in PCODE:
+            out[PCODE[r_[1]]] += int(float(r_[6]))
+    return dict(out)
 
 
 if __name__ == "__main__":
@@ -117,6 +130,22 @@ if __name__ == "__main__":
         for x in totals[way].items():
             add(f"{x[0]}: {name}, 1 January–12 December, households", f"{x[1]:,}", x[1], count("move", way=way, gov=x[0]), HDX, same(x[1], count("move", way=way, gov=x[0])), "also equal to IOM's own governorate table in the file" if way == "into" else "")
         add(f"Other governorates in the list: {name}, households", f"{raw['lists'][way][-1]['value']:,}", raw["lists"][way][-1]["value"], note="all governorates below the seven largest")
+    # households per 1,000 residents
+    people = population()
+    x = q["population"]
+    add("Residents of Yemen, 2025 (estimate)", f"{n['pop_m']} million", f"{x['value']:.0f}", sum(people.values()) if people else "file not here", POP, ("yes" if sum(people.values()) == x["value"] else "no") if people else "not rechecked",
+        "projected from the 2004 census, with people displaced before 2025; the same total is printed in the methodology note")
+    for g, x in pd.read_csv(R.TAB / "households_per_1000_residents.csv").set_index("governorate").iterrows():
+        v = round(1000 * count("move", way="into", gov=g) / people[g], 2) if again and people else None
+        add(f"{g}: households displaced into or within, per 1,000 residents", R.r(x.rate) if x.rate >= 1 else "below 1", x.rate, v if v is not None else "file not here", POP, "not rechecked" if v is None else "yes" if v == x.rate else "no",
+            f"{x.households:,.0f} households (IOM) / {x.population:,.0f} residents (2025 estimate for the whole governorate); may be too low where the tracking covers only part of it")
+    # the two headings on arrivals and departures, against the weekly table
+    for way, name in (("into", "Arrivals"), ("from", "Departures")):
+        for a, b, said in (("2026-08-08", "2026-10-10", "Ta'iz first"), ("2026-10-17", "2026-12-12", "then Lahj and Aden" if way == "into" else "then more from Lahj")):
+            by = {g: sum(w[way].get(g, 0) for w in weeks if a <= w["end"] <= b) for g in R.CLASS}
+            holds = max(by, key=by.get) == "Ta'iz" if said == "Ta'iz first" else by["Lahj"] > by["Ta'iz"] and (way == "from" or by["Aden"] > by["Ta'iz"])
+            assert holds, f"the heading '{name}: {said}' does not hold: {by}"
+            add(f"{name}, weeks ending {R.day(a)} to {R.day(b)}, households", f"heading: {said}", "; ".join(f"{g} {v:,}" for g, v in by.items()), note="derived from the weekly table")
     # other sources
     for key, shown, note in (("displaced_fews", n["fews"], "IOM figure quoted by FEWS NET, so not independent of the total above. Other period (to 25 November) and scope (escalation in western Yemen)"),
                              ("displaced_echo", f"more than {n['echo']}", "no source named on the page; since September 2026")):
