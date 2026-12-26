@@ -1,0 +1,122 @@
+{% import "parts.html.j2" as p with context %}
+{% set url = {"iom": c.methods.rows[0][2][0][1], "fts": c.methods.rows[5][2][0][1]} %}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="{{ csp }}"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ c.country }} {{ c.title }}</title><style>
+{{ css("tokens.css") }}
+:root { --u: 14px; --pad: 20px; }
+body { background: #ECEEF0; }
+.app { max-width: 1240px; margin: 0 auto; background: #fff; min-height: 100vh; }
+.wrap { padding: 14px var(--pad) 18px; }
+a { color: var(--blue); }
+button, th { font: inherit; } button { cursor: pointer; border: 0; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; } .tabs button { padding: 9px 16px; background: var(--line); color: var(--blue-dark); font-weight: 700; font-size: 14px; } .tabs button[aria-selected=true] { background: var(--blue); color: #fff; }
+.seg { display: inline-flex; border: 1px solid var(--blue); } .seg button { background: #fff; color: var(--blue-dark); padding: 6px 12px; font-size: 13.5px; border-right: 1px solid var(--blue); } .seg button:last-child { border-right: 0; } .seg button[aria-pressed=true] { background: var(--blue); color: #fff; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 1px; }
+.kf { padding: 12px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); } .kf > div { flex: 1 1 0; }
+.cover { font-size: 13px; color: var(--ink-2); padding: 7px 0 0; margin-bottom: 16px; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; } .grid2.even { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+.slim { display: none; } [hidden] { display: none; } section { margin-bottom: 10px; }
+.gap { height: 14px; }
+.row2 { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; margin-bottom: 8px; }
+.play { display: inline-flex; align-items: center; gap: 6px; background: none; color: var(--blue-dark); font-size: 13.5px; padding: 6px 4px; } .play:hover { text-decoration: underline; } .play svg { width: 11px; height: 12px; fill: currentColor; } .play .p1, .play.on .p0 { display: none; } .play.on .p1 { display: inline; }
+.when { display: flex; flex-wrap: wrap; gap: 0 12px; justify-content: space-between; align-items: baseline; margin-bottom: 6px; } .when b { font-size: 20px; color: var(--blue); } .when span { font-size: 13.5px; }
+.wbars { display: grid; grid-template-columns: 92px 1fr; gap: 4px 8px; align-items: center; font-size: 14px; margin: 10px 0 4px; min-height: 116px; align-content: start; } .wbars .row { display: flex; align-items: center; gap: 8px; } .wbars .row i { display: block; height: 16px; min-width: 2px; transition: width .5s; } .wbars b { font-weight: 700; }
+.col { cursor: pointer; } .hit { fill: #fff; fill-opacity: 0; } .col:hover .hit, .col.on .hit { fill: #EAEAEA; fill-opacity: 1; }
+.cur { stroke: var(--ink-2); stroke-width: 1; fill: none; } .dot.sel { fill: var(--yellow); stroke: var(--ink); }
+.curhit { cursor: pointer; }
+.note { font-size: 12px; color: var(--ink-2); margin-top: 8px; }
+.fund { row-gap: 7px; font-size: 14px; } .fund .amt { color: var(--ink-2); font-size: 13px; white-space: nowrap; } .fund .val { min-width: 34px; }
+.need > div { display: grid; grid-template-columns: 150px 1fr; align-items: baseline; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); } .need b { font-size: 24px; color: var(--blue); white-space: nowrap; line-height: 1.1; } .need span { font-size: 14px; }
+.warn { margin-top: 18px; } .warn b { display: block; font-size: 16px; margin-bottom: 3px; }
+table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; } .t th { background: var(--blue); color: #fff; padding: 7px 8px; text-align: left; } .t td { padding: 5px 8px; border-bottom: 1px solid var(--line); }
+.q td:nth-child(1) { font-weight: 700; } .q td:nth-child(2) { font-weight: 700; color: var(--blue-dark); white-space: nowrap; } .q .again { font-size: 0; }
+.m { display: grid; grid-template-columns: 150px 1fr; gap: 8px 16px; max-width: 900px; margin: 6px 0 10px; } .m b { color: var(--ink); } .m .links { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 2px; }
+/* reference material: last on the page, small and closed until wanted */
+.refs { border-top: 1px solid var(--rule); margin-top: 22px; padding: 10px 0 12px; font-size: 12.5px; line-height: 1.4; color: var(--ink-2); } .refs h2 { font-size: 12.5px; margin-bottom: 2px; } .refs summary { cursor: pointer; padding: 5px 0; color: var(--blue-dark); } .refs details[open] { padding-bottom: 12px; } .refs .note { margin: 0 0 6px; } .refs table.t { font-size: 12.5px; max-width: 980px; }
+@media (prefers-reduced-motion: reduce) { .m-gov, .wbars .row i { transition: none; } }
+@media (max-width: 860px) { .band .meta { display: none; } .band h1 { font-size: 22px; } .grid2, .grid2.even { grid-template-columns: minmax(0, 1fr); } .kf { flex-wrap: wrap; gap: 12px 0; } .kf > div, .kf > div:first-child { flex: 1 1 45%; padding: 0 10px 0 0; border: 0; } .kf b { font-size: 24px; }
+  .wide { display: none; } .slim { display: block; } svg.map text { font-size: 15px; } svg.map .t-num { font-size: 18px; transform: translateY(3px); } svg.map .t-water { font-size: 11px; } svg.map [data-name="Al Hodeidah"], svg.map [data-num="Al Hodeidah"] { font-size: 12.5px; }
+  .m { grid-template-columns: minmax(0, 1fr); gap: 2px; } .m > span { margin-bottom: 12px; } .need > div { grid-template-columns: 128px 1fr; } .need b { font-size: 21px; } .fund { grid-template-columns: 1fr; row-gap: 2px; } .fund .row { margin-bottom: 7px; }
+  .q thead { display: none; } .q tr { display: grid; grid-template-columns: 1fr auto; padding: 6px 0; border-bottom: 1px solid var(--line); } .q td { border: 0; padding: 1px 0; } .q td:nth-child(n+3) { grid-column: 1 / 3; } .q .again { font-size: inherit; } }
+</style></head><body><div class="app" id="app">
+{{ p.band(c.country, c.title, c.meta) }}
+<div class="wrap">
+  <div class="tabs" role="tablist">{% for t in c.tabs %}<button role="tab" id="t{{ loop.index0 }}" aria-controls="s{{ loop.index0 }}" aria-selected="{{ 'true' if loop.first else 'false' }}">{{ t }}</button>{% endfor %}</div>
+  {{ p.keyfigures(c.key_figures) }}
+  <p class="cover">{{ c.coverage }}</p>
+
+  <section id="s0" role="tabpanel" aria-labelledby="t0"><div class="grid2">
+    <div>{{ p.sec(c.curve.title, c.curve.sub) }}{% for k, v in curve.items() %}<div class="{{ k }}">{{ v }}</div>{% endfor %}<div class="gap"></div>
+      <div class="sec"><h2 id="wt">{{ c.weekly.title.into }}</h2><p>{{ c.weekly.sub }}</p></div>
+      {% for way, pair in cols.items() %}<div data-way="{{ way }}"{% if way == "from" %} hidden{% endif %}>{% for k, v in pair.items() %}<div class="{{ k }}">{{ v }}</div>{% endfor %}</div>{% endfor %}<div style="padding-top:6px">{{ p.key() }}</div><p class="note">{{ c.weekly.note }}</p></div>
+    <div>{{ p.sec(c.map.title) }}
+      <div class="row2"><div class="seg" id="way" role="group" aria-label="Direction"><button data-to="into" aria-pressed="true">{{ c.map.into }}</button><button data-to="from" aria-pressed="false">{{ c.map["from"] }}</button></div><button class="play" id="play"><svg viewBox="0 0 11 12" aria-hidden="true"><path class="p0" d="M0 0L11 6L0 12Z"/><path class="p1" d="M0 0H4V12H0ZM7 0H11V12H7Z"/></svg><span></span></button></div>
+      <div class="when" id="when" aria-live="polite"></div>
+      {{ map }}
+      <div class="key" style="margin-top:8px"><span><i class="rest"></i>{{ c.map.rest }}</span><span><i class="no"></i>{{ c.map.nocover }}</span></div>
+      <div class="wbars" id="wbars"></div><p class="note" style="margin-top:4px">{{ c.map.note }}</p></div>
+  </div>
+  <div class="gap"></div>{{ p.sec(c.totals.title, c.totals.sub) }}<div class="grid2 even">{% for way in ["into", "from"] %}<div><h3 style="margin-bottom:6px">{{ c.map[way] }}</h3><div class="bars">{% for x in n.raw.lists[way] %}<span class="lab">{{ x.name }}</span>{{ p.bar(classes.get(x.name, "rest"), x.value, n.raw.lists[way][0].value, x.value|nf, 74) }}{% endfor %}</div></div>{% endfor %}</div>
+  </section>
+
+  <section id="s1" role="tabpanel" aria-labelledby="t1" hidden><div class="grid2 even">
+    <div>{{ p.sec(c.funding.title, c.funding.sub) }}{{ p.funding(sectors) }}<p class="note">{{ c.funding.note }}</p></div>
+    <div>{{ p.sec(c.displaced.title, c.displaced.sub) }}<div class="bars">{% for x in n.raw.needs %}<span class="lab">{{ x.name }}</span>{{ p.bar("taiz" if loop.first else "rest", x.value, n.raw.needs[0].value, x.value|r0 ~ "%", 80) }}{% endfor %}</div><div class="gap"></div>
+      {{ p.sec(c.needs.title, c.needs.sub) }}<div class="need">{% for a, b in c.needs.rows %}<div><b>{{ a }}</b><span>{{ b }}</span></div>{% endfor %}</div><p class="note">{{ c.needs.src }}</p></div>
+  </div><div class="warn"><b>{{ c.famine.title }}</b>{{ c.famine.text }}</div></section>
+
+  <div class="refs"><h2>{{ c.refs.title }}</h2>
+    <details><summary>{{ c.refs.reported }}</summary><p class="note">{{ c.refs.reported_sub }}</p><table class="t q"><thead><tr>{% for x in c.refs.head %}<th>{{ x }}</th>{% endfor %}</tr></thead><tbody>{% set ns = namespace(last="") %}{% for topic, fig, who, where, when, key in c.source_rows %}<tr><td{% if not topic %} class="again"{% endif %}>{{ topic or ns.last }}</td>{% if topic %}{% set ns.last = topic %}{% endif %}<td>{{ fig }}</td><td><a href="{{ url[key] if key in url else n.raw.quoted[key].source_url }}" target="_blank" rel="noopener noreferrer">{{ who }}</a></td><td>{{ where }}</td><td>{{ when }}</td></tr>{% endfor %}</tbody></table></details>
+    <details><summary>{{ c.refs.methods }}</summary><div class="m">{% for a, b, links in c.methods.rows %}<b>{{ a }}</b><span>{{ b }}{% if links %}<span class="links">{% for t, u in links %}<a href="{{ u }}" target="_blank" rel="noopener noreferrer">{{ t }}</a>{% endfor %}</span>{% endif %}</span>{% endfor %}</div></details>
+  </div>
+  {{ p.foot(c) }}
+</div></div>
+<script>
+const D = {{ data | tojson }};
+const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+const nf = v => v.toLocaleString("en-US");
+const S = {w: D.first, way: "into"}, LAST = D.weeks.length - 1;
+const at = s => s.dataset.at.split(" ").map(p => p.split(",").map(Number));
+const cls = g => D.classes[g] || "rest";
+function week(i) {
+  S.w = i; const x = D.weeks[i], v = x[S.way], shown = Object.fromEntries(Object.entries(v).filter(([, n]) => n >= x.week / 100));
+  $("#when").innerHTML = `<b>${x.label}</b><span>${nf(x.week)} households displaced</span>`;
+  $$(".m-gov").forEach(g => { const n = shown[g.dataset.gov]; g.classList.toggle("on", !!n); });
+  $$("[data-num]").forEach(t => t.textContent = shown[t.dataset.num] ? nf(shown[t.dataset.num]) : "");
+  $$("[data-name]").forEach(t => t.classList.toggle("dim", !shown[t.dataset.name]));
+  $$("[data-num], [data-name]").forEach(t => { const g = t.dataset.num || t.dataset.name; t.classList.toggle("inv", cls(g) === "taiz" && !!shown[g]); });
+  const all = Object.entries(v).sort((a, b) => b[1] - a[1]), other = all.slice(4).reduce((a, r) => a + r[1], 0), rows = [...all.slice(0, 4), ...(other ? [["Other", other]] : [])];
+  $("#wbars").innerHTML = rows.map(([g, n]) => `<span>${g}</span><span class="row"><i class="${cls(g)}" style="width:${n / D.top[S.way] * 72}%"></i><b>${nf(n)}</b></span>`).join("");
+  $$("svg[data-at]").forEach(s => { const [cx, cy] = at(s)[i]; $(".now", s).setAttribute("transform", `translate(${cx} 0)`); $(".now circle", s).setAttribute("cy", cy); $(".cur", s).setAttribute("d", `M0,${cy}V${s.dataset.base}`); });
+  $$(".col").forEach(c => c.classList.toggle("on", +c.dataset.w === i));
+}
+function way(to) {
+  S.way = to;
+  $$("#way button").forEach(b => b.setAttribute("aria-pressed", b.dataset.to === to));
+  $$("[data-way]").forEach(d => d.hidden = d.dataset.way !== to);
+  $("#wt").textContent = D.titles[to]; week(S.w);
+}
+// autoplay: runs from the start, stops when the reader picks a week, waits while the map is out of view
+let timer;
+const next = () => week(S.w >= LAST ? D.first : S.w + 1);
+function wait() { timer = setTimeout(() => { if (!$("#s0").hidden && !document.hidden) next(); wait(); }, S.w === LAST ? 4000 : 1500); }
+function play(on) {
+  clearTimeout(timer);
+  $("#play").classList.toggle("on", on); $("#play span").textContent = on ? "Pause" : "Play";
+  $("#when").setAttribute("aria-live", on ? "off" : "polite");
+  if (on) wait();
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"), c = e.target.closest(".col");
+  if (c) { play(false); week(+c.dataset.w); }
+  else if (e.target.classList.contains("curhit")) {
+    const svg = e.target.ownerSVGElement, x = (e.clientX - svg.getBoundingClientRect().left) * svg.viewBox.baseVal.width / svg.clientWidth;
+    play(false); week(at(svg).reduce((a, p, i, all) => Math.abs(p[0] - x) < Math.abs(all[a][0] - x) ? i : a, 0));
+  }
+  else if (b?.id === "play") { const on = !b.classList.contains("on"); if (on) next(); play(on); }
+  else if (b?.dataset.to) way(b.dataset.to);
+  else if (b?.getAttribute("role") === "tab") { $$(".tabs button").forEach(t => t.setAttribute("aria-selected", t === b)); $$("section").forEach(s => s.hidden = s.id !== b.getAttribute("aria-controls")); }
+});
+document.addEventListener("keydown", e => { const d = {ArrowLeft: -1, ArrowRight: 1}[e.key]; if (d && !$("#s0").hidden) { play(false); week(Math.min(LAST, Math.max(0, S.w + d))); } });
+way("into");
+play(!matchMedia("(prefers-reduced-motion: reduce)").matches);
+</script></body></html>

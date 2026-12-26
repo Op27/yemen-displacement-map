@@ -1,0 +1,21 @@
+{
+  "country": "YEMEN",
+  "title": "Displacement in 2026",
+  "meta": "1 January–{{ n.last_day }}",
+  "say": {"Ta'iz": "tɑːˈɪz", "Lahj": "lˈɑːhdʒ"},
+  "scenes": {
+    "cover": {"say": "In Yemen, about seventy-two thousand households were displaced at least once this year. When did most of it happen?",
+      "title": "About {{ n.hh_k }} households displaced in Yemen this year. When?", "sub": "Southern areas covered by IOM's tracking, to {{ n.last_day }} 2026", "src": "Households displaced into or within each governorate since 1 January (IOM). Not a national total. Hatched: arrivals not tracked."},
+    "curve": {"say": "For eight months, the line is almost flat. Then comes September. In the worst week alone, about twelve thousand households were displaced.",
+      "title": "Nine in ten were displaced after {{ n.turn_day }}", "sub": "Households displaced at least once since 1 January. Worst week: {{ n.peak_week }}, {{ n.peak_hh }} households", "src": "IOM, by date of displacement. {{ n.conflict }}% of the households moved for conflict reasons."},
+    "weeks": {"say": "At first, Ta'iz had the most arrivals. From mid-October, more households reached Lahj and Aden.",
+      "sub": "households displaced in the week, and where they arrived", "chart": "Arrivals by week", "src": "IOM, by date of displacement and governorate. Arrivals include moves within a governorate. Hatched: arrivals not tracked."},
+    "needs": {"say": "At six people per household, that is roughly four hundred and thirty thousand people. For four in ten households, the need reported is shelter.",
+      "title": "Shelter is the need reported most", "people": "people displaced at least once this year, at six per household (estimate)", "bars": "Need reported, share of the displaced households", "src": "IOM, 1 January–{{ n.last_day }} 2026. Southern areas covered."},
+    "funding": {"say": "Yet shelter is only eleven percent funded. The whole response plan stands at about a quarter.",
+      "title": "Shelter is only {{ n.shelter_pct }}% funded", "all": "Whole plan", "sub": "Share of the 2026 response plan received by {{ n.funding_day }}", "src": "Based on OCHA Financial Tracking Service (FTS), {{ n.funding_day }} 2026, fts.unocha.org/plans/1520/summary. Whole country. Sectors asking for at least $40 million."},
+    "end": {"say": "This is IOM's count, and it leaves out nine of Yemen's twenty-two governorates. So what are we not seeing?",
+      "title": "What are we not seeing?", "sub": "Nine of 22 governorates are not in IOM's count. See the interactive dashboard:",
+      "src": "Independent product based on open data; not a United Nations publication. Sources: IOM DTM (CC BY), OCHA FTS, European Commission (CC BY 4.0), FEWS NET. Governorates: geoBoundaries, © OpenStreetMap contributors (ODbL). Countries: Natural Earth. The boundaries and names shown do not imply official endorsement or acceptance. Narration: computer-generated voice (Kokoro)."}
+  }
+}

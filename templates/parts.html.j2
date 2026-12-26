@@ -1,0 +1,31 @@
+{# Shared building blocks. Import with: {% import "parts.html.j2" as p with context %} #}
+
+{% macro band(country, title, meta) %}
+<header class="band"><h1><span class="country">{{ country }}</span> {{ title }}</h1><div class="meta">{% for m in meta %}{{ m }}{% if not loop.last %}<br>{% endif %}{% endfor %}</div></header>
+{% endmacro %}
+
+{% macro sec(title, sub="") %}
+<div class="sec"><h2>{{ title }}</h2>{% if sub %}<p>{{ sub }}</p>{% endif %}</div>
+{% endmacro %}
+
+{% macro keyfigures(items) %}
+<div class="kf">{% for f in items %}<div><b>{{ f.value }}</b><span>{{ f.label }}</span></div>{% endfor %}</div>
+{% endmacro %}
+
+{% macro key() %}
+<div class="key"><span><i class="taiz"></i>Ta'iz</span><span><i class="lahj"></i>Lahj</span><span><i class="aden"></i>Aden</span><span><i class="rest"></i>Other</span></div>
+{% endmacro %}
+
+{# one bar; width = share of `top` that maps to `span` % #}
+{% macro bar(cls, value, top, text, span=62) %}
+<div class="row {{ cls }}"><div class="bar" style="width:{{ '%.1f'|format(value / top * span) }}%"><i class="solid" style="width:100%"></i></div><span class="val">{{ text }}</span></div>
+{% endmacro %}
+
+{# share funded: the grey track is what the plan asked for, the blue part is what has come in #}
+{% macro funding(rows, amounts=True) %}
+<div class="bars fund">{% for x in rows %}<span class="lab">{{ x.name }}</span><div class="row dez"><div class="bar track" style="width:{{ 52 if amounts else 76 }}%"><i style="background:var(--blue);width:{{ x.pct }}%"></i></div><span class="val">{{ x.pct|r0 }}%</span>{% if amounts %}<span class="amt">of ${{ x.required|r0 }} million</span>{% endif %}</div>{% endfor %}</div>
+{% endmacro %}
+
+{% macro foot(c) %}
+<footer class="foot"><b>Sources:</b> {{ c.sources }} {{ c.notices }} {{ c.disclaimer }} {{ c.independent }} {{ c.created }}{% if c.author %} {{ c.author }}.{% endif %}{% if c.link %} {{ c.link }}{% endif %}</footer>
+{% endmacro %}

@@ -1,0 +1,277 @@
+week_end,direction,governorate,households
+2026-01-10,into,Ma'rib,43
+2026-01-10,into,Hadramawt,25
+2026-01-10,into,Al Jawf,18
+2026-01-10,from,Hadramawt,57
+2026-01-10,from,Ma'rib,16
+2026-01-10,from,Al Hodeidah,5
+2026-01-17,into,Ma'rib,32
+2026-01-17,into,Hadramawt,19
+2026-01-17,into,Ta'iz,6
+2026-01-17,from,Hadramawt,18
+2026-01-17,from,Hadramawt,13
+2026-01-17,from,Ta'iz,6
+2026-01-24,into,Ma'rib,40
+2026-01-24,into,Hadramawt,15
+2026-01-24,into,Ta'iz,2
+2026-01-24,from,Hadramawt,17
+2026-01-24,from,Ma'rib,14
+2026-01-24,from,Al Hodeidah,6
+2026-01-31,into,Ma'rib,33
+2026-01-31,into,Al Maharah,4
+2026-01-31,into,Shabwah,3
+2026-01-31,from,Hadramawt,15
+2026-01-31,from,Al Hodeidah,4
+2026-01-31,from,Ta'iz,4
+2026-02-07,into,Ma'rib,26
+2026-02-07,into,Ta'iz,15
+2026-02-07,into,Hadramawt,7
+2026-02-07,from,Ta'iz,22
+2026-02-07,from,Al Hodeidah,9
+2026-02-07,from,Ibb,4
+2026-02-14,into,Ma'rib,29
+2026-02-14,into,Hadramawt,8
+2026-02-14,into,Al Hodeidah,4
+2026-02-14,from,Ibb,8
+2026-02-14,from,Al Hodeidah,7
+2026-02-14,from,Hadramawt,7
+2026-02-21,into,Ma'rib,22
+2026-02-21,into,Hadramawt,17
+2026-02-21,into,Shabwah,5
+2026-02-21,from,Ma'rib,18
+2026-02-21,from,Al Hodeidah,9
+2026-02-21,from,Hadramawt,7
+2026-02-28,into,Ma'rib,29
+2026-02-28,into,Hadramawt,8
+2026-02-28,into,Al Hodeidah,1
+2026-02-28,from,Al Hodeidah,10
+2026-02-28,from,Hadramawt,6
+2026-02-28,from,Ibb,6
+2026-03-07,into,Ma'rib,13
+2026-03-07,into,Ta'iz,4
+2026-03-07,into,Hadramawt,3
+2026-03-07,from,Ta'iz,7
+2026-03-07,from,Ibb,4
+2026-03-07,from,Ma'rib,3
+2026-03-14,into,Ma'rib,11
+2026-03-14,into,Al Hodeidah,3
+2026-03-14,from,Al Hodeidah,5
+2026-03-14,from,Ibb,2
+2026-03-14,from,Dhamar,2
+2026-03-21,into,Ma'rib,2
+2026-03-21,from,Hadramawt,1
+2026-03-21,from,Raymah,1
+2026-03-28,into,Ma'rib,9
+2026-03-28,into,Al Hodeidah,6
+2026-03-28,from,Al Hodeidah,7
+2026-03-28,from,Amran,3
+2026-03-28,from,Ibb,2
+2026-04-04,into,Ma'rib,6
+2026-04-04,into,Al Hodeidah,1
+2026-04-04,from,Al Hodeidah,2
+2026-04-04,from,Ta'iz,2
+2026-04-04,from,Ma'rib,1
+2026-04-11,into,Ma'rib,23
+2026-04-11,from,Ta'iz,8
+2026-04-11,from,Hajjah,4
+2026-04-11,from,Al Hodeidah,3
+2026-04-18,into,Ma'rib,8
+2026-04-18,into,Al Hodeidah,4
+2026-04-18,into,Lahj,2
+2026-04-18,from,Ta'iz,4
+2026-04-18,from,Ibb,3
+2026-04-18,from,Al Hodeidah,2
+2026-04-25,into,Ma'rib,10
+2026-04-25,into,Al Hodeidah,5
+2026-04-25,from,Al Hodeidah,10
+2026-04-25,from,Ta'iz,1
+2026-04-25,from,Ma'rib,1
+2026-05-02,into,Al Hodeidah,5
+2026-05-02,into,Ma'rib,1
+2026-05-02,into,Ad Dali',1
+2026-05-02,from,Al Hodeidah,4
+2026-05-02,from,Ta'iz,3
+2026-05-09,into,Ma'rib,22
+2026-05-09,into,Al Hodeidah,2
+2026-05-09,from,Ibb,6
+2026-05-09,from,Al Hodeidah,4
+2026-05-09,from,Raymah,3
+2026-05-16,into,Lahj,25
+2026-05-16,into,Ma'rib,19
+2026-05-16,into,Al Hodeidah,2
+2026-05-16,from,Lahj,25
+2026-05-16,from,Al Hodeidah,6
+2026-05-16,from,Ma'rib,6
+2026-05-23,into,Ma'rib,8
+2026-05-23,into,Shabwah,4
+2026-05-23,into,Al Hodeidah,3
+2026-05-23,from,Al Bayda,4
+2026-05-23,from,Amran,4
+2026-05-23,from,Al Hodeidah,3
+2026-05-30,into,Ma'rib,7
+2026-05-30,into,Al Hodeidah,1
+2026-05-30,from,Ta'iz,4
+2026-05-30,from,Al Mahwit,1
+2026-05-30,from,Hadramawt,1
+2026-06-06,into,Ma'rib,7
+2026-06-06,into,Al Hodeidah,2
+2026-06-06,into,Ad Dali',1
+2026-06-06,from,Ta'iz,4
+2026-06-06,from,Ma'rib,2
+2026-06-06,from,Sana'a City,1
+2026-06-13,into,Ma'rib,16
+2026-06-13,into,Al Hodeidah,2
+2026-06-13,into,Ta'iz,1
+2026-06-13,from,Al Hodeidah,6
+2026-06-13,from,Ta'iz,3
+2026-06-13,from,Al Mahwit,2
+2026-06-20,into,Ma'rib,7
+2026-06-20,into,Al Hodeidah,7
+2026-06-20,into,Ta'iz,3
+2026-06-20,from,Al Hodeidah,7
+2026-06-20,from,Aden,3
+2026-06-20,from,Ta'iz,2
+2026-06-27,into,Ta'iz,17
+2026-06-27,into,Ma'rib,14
+2026-06-27,into,Al Hodeidah,8
+2026-06-27,from,Al Hodeidah,10
+2026-06-27,from,Aden,9
+2026-06-27,from,Abyan,8
+2026-07-04,into,Ma'rib,16
+2026-07-04,into,Al Hodeidah,5
+2026-07-04,into,Ta'iz,3
+2026-07-04,from,Al Hodeidah,6
+2026-07-04,from,Ta'iz,4
+2026-07-04,from,Ma'rib,4
+2026-07-11,into,Al Hodeidah,28
+2026-07-11,into,Ma'rib,11
+2026-07-11,into,Ta'iz,2
+2026-07-11,from,Al Hodeidah,26
+2026-07-11,from,Ta'iz,4
+2026-07-11,from,Sana'a,3
+2026-07-18,into,Al Hodeidah,25
+2026-07-18,into,Ta'iz,7
+2026-07-18,into,Ma'rib,6
+2026-07-18,from,Al Hodeidah,31
+2026-07-18,from,Aden,4
+2026-07-18,from,Ta'iz,4
+2026-07-25,into,Ma'rib,31
+2026-07-25,into,Ta'iz,4
+2026-07-25,into,Al Hodeidah,2
+2026-07-25,from,Al Jawf,9
+2026-07-25,from,Ta'iz,8
+2026-07-25,from,Al Hodeidah,3
+2026-08-01,into,Ta'iz,23
+2026-08-01,into,Ma'rib,12
+2026-08-01,into,Al Hodeidah,4
+2026-08-01,from,Ta'iz,32
+2026-08-01,from,Al Jawf,4
+2026-08-01,from,Al Hodeidah,2
+2026-08-08,into,Ma'rib,20
+2026-08-08,into,Ta'iz,14
+2026-08-08,into,Lahj,8
+2026-08-08,from,Ta'iz,16
+2026-08-08,from,Al Hodeidah,8
+2026-08-08,from,Shabwah,7
+2026-08-15,into,Ta'iz,85
+2026-08-15,into,Ma'rib,31
+2026-08-15,into,Al Hodeidah,19
+2026-08-15,from,Ta'iz,90
+2026-08-15,from,Al Hodeidah,50
+2026-08-15,from,Ma'rib,21
+2026-08-22,into,Ta'iz,180
+2026-08-22,into,Al Hodeidah,16
+2026-08-22,into,Ma'rib,13
+2026-08-22,from,Ta'iz,151
+2026-08-22,from,Al Hodeidah,50
+2026-08-22,from,Al Bayda,4
+2026-08-29,into,Ta'iz,215
+2026-08-29,into,Al Hodeidah,23
+2026-08-29,into,Ma'rib,17
+2026-08-29,from,Ta'iz,205
+2026-08-29,from,Al Hodeidah,60
+2026-08-29,from,Ibb,4
+2026-09-05,into,Ta'iz,1936
+2026-09-05,into,Al Hodeidah,247
+2026-09-05,into,Lahj,55
+2026-09-05,from,Ta'iz,1946
+2026-09-05,from,Al Hodeidah,254
+2026-09-05,from,Lahj,44
+2026-09-19,into,Ta'iz,2934
+2026-09-19,into,Lahj,2244
+2026-09-19,into,Aden,243
+2026-09-19,from,Ta'iz,5110
+2026-09-19,from,Al Hodeidah,515
+2026-09-19,from,Lahj,124
+2026-09-26,into,Ta'iz,1450
+2026-09-26,into,Lahj,176
+2026-09-26,into,Aden,120
+2026-09-26,from,Ta'iz,1754
+2026-09-26,from,Al Hodeidah,121
+2026-09-26,from,Ma'rib,15
+2026-10-03,into,Ta'iz,2838
+2026-10-03,into,Lahj,491
+2026-10-03,into,Aden,159
+2026-10-03,from,Ta'iz,3269
+2026-10-03,from,Lahj,182
+2026-10-03,from,Al Hodeidah,135
+2026-10-10,into,Ta'iz,3325
+2026-10-10,into,Lahj,964
+2026-10-10,into,Aden,201
+2026-10-10,from,Ta'iz,3998
+2026-10-10,from,Lahj,491
+2026-10-10,from,Al Hodeidah,176
+2026-10-17,into,Lahj,2847
+2026-10-17,into,Aden,1158
+2026-10-17,into,Ta'iz,826
+2026-10-17,from,Lahj,3408
+2026-10-17,from,Ta'iz,1448
+2026-10-17,from,Al Hodeidah,168
+2026-10-24,into,Lahj,900
+2026-10-24,into,Ta'iz,600
+2026-10-24,into,Aden,553
+2026-10-24,from,Lahj,1248
+2026-10-24,from,Ta'iz,897
+2026-10-24,from,Al Hodeidah,75
+2026-10-31,into,Ta'iz,1183
+2026-10-31,into,Lahj,683
+2026-10-31,into,Shabwah,159
+2026-10-31,from,Ta'iz,1624
+2026-10-31,from,Lahj,460
+2026-10-31,from,Al Hodeidah,103
+2026-11-07,into,Lahj,1313
+2026-11-07,into,Ta'iz,716
+2026-11-07,into,Aden,248
+2026-11-07,from,Ta'iz,1242
+2026-11-07,from,Lahj,1142
+2026-11-07,from,Al Hodeidah,167
+2026-11-14,into,Lahj,1712
+2026-11-14,into,Ta'iz,948
+2026-11-14,into,Aden,142
+2026-11-14,from,Ta'iz,1488
+2026-11-14,from,Lahj,1399
+2026-11-14,from,Al Hodeidah,99
+2026-11-21,into,Lahj,1589
+2026-11-21,into,Ta'iz,401
+2026-11-21,into,Aden,382
+2026-11-21,from,Lahj,1732
+2026-11-21,from,Ta'iz,750
+2026-11-21,from,Al Hodeidah,81
+2026-11-28,into,Lahj,942
+2026-11-28,into,Ta'iz,221
+2026-11-28,into,Aden,131
+2026-11-28,from,Lahj,988
+2026-11-28,from,Ta'iz,403
+2026-11-28,from,Al Hodeidah,38
+2026-12-05,into,Lahj,339
+2026-12-05,into,Ma'rib,124
+2026-12-05,into,Aden,122
+2026-12-05,from,Ta'iz,397
+2026-12-05,from,Lahj,332
+2026-12-05,from,Al Hodeidah,22
+2026-12-12,into,Aden,449
+2026-12-12,into,Lahj,173
+2026-12-12,into,Ta'iz,92
+2026-12-12,from,Lahj,410
+2026-12-12,from,Ta'iz,321
+2026-12-12,from,Al Hodeidah,74

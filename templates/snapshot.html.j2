@@ -1,0 +1,34 @@
+{% import "parts.html.j2" as p with context %}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{{ c.country }} {{ c.title }}</title><style>
+{{ css("tokens.css") }}
+@page { size: 420mm 297mm; margin: 0; }
+:root { --u: 11.2pt; --pad: 10mm; }
+/* no fixed height: text that does not fit makes a second page, and the script stops */
+.page { width: 420mm; min-height: 296.9mm; display: flex; flex-direction: column; }
+.body { flex: 1; min-height: 0; padding: 4.5mm 10mm 4.5mm; display: flex; flex-direction: column; justify-content: space-between; gap: 2.6mm; }
+.kf > div { flex: 1 1 0; } .kf > div:last-child { padding-right: 0; }
+.warn { padding: 1.6mm 3mm; }
+.main { display: grid; grid-template-columns: 218mm 1fr; gap: 9mm; }
+.side { display: flex; flex-direction: column; justify-content: space-between; }
+.sec { margin-bottom: 1.2mm; }
+.fund { row-gap: .7mm; } .fund .bar { height: 4mm; } .fund .amt { color: var(--ink-2); font-size: calc(var(--u) * .92); white-space: nowrap; } .fund .val { min-width: 9mm; }
+.rel { position: relative; } .rel > .key { position: absolute; }
+.need .bar { height: 4mm; } .need { row-gap: 1mm; }
+</style></head><body><div class="page">
+{{ p.band(c.country, c.title, c.meta) }}
+<div class="body">
+  {{ p.keyfigures(c.key_figures) }}
+  <p class="warn"><b>{{ c.famine.title }}</b> {{ c.famine.text }}</p>
+  <div class="main">
+    <div>{{ p.sec(c.map_title, c.map_sub) }}<div class="rel">{{ m.draw(872, 492, n.raw.totals.into, unit=1.4, inset=True, names="all") }}<div class="key" style="right:3mm;bottom:2.5mm"><span><i class="no"></i>{{ c.nocover }}</span></div></div></div>
+    <div class="side">
+      <div>{{ p.sec(c.curve_title, c.curve_sub) }}{{ curve }}</div>
+      <div>{{ p.sec(c.funding_title, c.funding_sub) }}{{ p.funding(sectors) }}</div>
+    </div>
+  </div>
+  <div class="main">
+    <div class="rel">{{ p.sec(c.weekly_title, c.weekly_sub) }}{{ cols }}<div class="key" style="right:3mm;top:14mm"><span><i class="taiz"></i>Ta'iz</span><span><i class="lahj"></i>Lahj</span><span><i class="aden"></i>Aden</span><span><i class="rest"></i>Other</span></div></div>
+    <div>{{ p.sec(c.need_title, c.need_sub) }}<div class="bars need">{% for x in n.raw.needs %}<span class="lab">{{ x.name }}</span>{{ p.bar("taiz" if loop.first else "rest", x.value, n.raw.needs[0].value, x.value|r0 ~ "%", 78) }}{% endfor %}</div></div>
+  </div>
+  <div><p class="foot" style="border:0;padding:0 0 1mm">{{ c.notes }}</p>{{ p.foot(c) }}</div>
+</div></div></body></html>

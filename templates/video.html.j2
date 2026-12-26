@@ -1,0 +1,31 @@
+{% import "parts.html.j2" as p with context %}
+{% set s = c.scenes %}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{{ c.title }}</title><style>
+{{ css("tokens.css") }}
+@page { size: 1080px 1350px; margin: 0; }
+:root { --u: 28px; --pad: 52px; }
+.page { width: 1080px; height: 1350px; overflow: hidden; break-after: page; position: relative; } .page:last-child { break-after: auto; }
+.band { height: 84px; padding: 0 var(--pad); } .band h1 { font-size: 34px; } .band .meta { font-size: 26px; }
+.head { padding: 26px var(--pad) 22px; } .head h2 { font-size: 54px; line-height: 1.1; color: var(--blue); text-wrap: balance; } .head p { font-size: 27px; color: var(--ink-2); margin-top: 10px; }
+.head.date { display: flex; justify-content: space-between; flex-wrap: wrap; } .head.date b { font-size: 60px; line-height: 1.05; white-space: nowrap; } .head.date b + b { color: var(--blue); } .head.date p { width: 100%; font-size: 26px; }
+.src { position: absolute; left: var(--pad); right: var(--pad); bottom: 18px; font-size: 17px; line-height: 1.3; color: var(--grey); }
+.cover { background: var(--blue); color: #fff; padding: 56px var(--pad) 44px; } .cover h1 { font-size: 82px; line-height: 1.04; text-wrap: balance; } .cover p { font-size: 32px; margin-top: 22px; }
+.plot { padding: 20px 40px 0 28px; }
+.under { padding: 16px 40px 0 28px; } .under h3 { font-size: 27px; margin: 0 0 6px 24px; } .under .key { font-size: 26px; margin: 8px 0 0 24px; }
+.off { visibility: hidden; }
+.whole { display: grid; grid-template-columns: 260px 1fr; align-items: center; gap: 24px; margin: 8px var(--pad) 26px; padding: 22px 0; border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule); } .whole b { font-size: 124px; line-height: 1; color: var(--blue); } .whole div { height: 64px; background: var(--line); } .whole div i { display: block; height: 100%; background: var(--blue); } .whole small { font-size: 27px; color: var(--ink-2); display: block; margin-top: 8px; }
+.fund { margin: 0 var(--pad); --u: 32px; row-gap: 25px; } .fund .val { min-width: 90px; } .pick .lab.hot { font-weight: 700; color: var(--blue); } .pick .lab:not(.hot), .pick .row:not(.hot) { opacity: .38; }
+.pale { opacity: .38; } .whole.one { grid-template-columns: max-content 1fr; } .whole.one span { font-size: 34px; line-height: 1.25; } h3.h { margin: 34px var(--pad) 18px; font-size: 32px; } .big { --u: 40px; row-gap: 50px; }
+.address { margin: -14px var(--pad) 14px; font-size: 34px; font-weight: 700; color: var(--blue); }
+.shot { display: block; width: 976px; margin: 0 var(--pad); border: 2px solid var(--rule); }
+</style></head><body>
+{% macro open(x, title=True) %}<div class="page">{{ p.band(c.country, c.title, [c.meta]) }}{% if title %}<div class="head"><h2>{{ x.title }}</h2>{% if x.sub is defined %}<p>{{ x.sub }}</p>{% endif %}</div>{% endif %}{% endmacro %}
+{% macro close(x) %}<p class="src">{{ x.src }}</p></div>{% endmacro %}
+
+<div class="page"><div class="cover"><h1>{{ s.cover.title }}</h1><p>{{ s.cover.sub }}</p></div>{{ maps.cover }}{{ close(s.cover) }}
+{% for x in curves %}{{ open(s.curve) }}<div class="plot">{{ x }}</div>{{ close(s.curve) }}{% endfor %}
+{% for x in weeks %}{{ open(s.weeks, False) }}<div class="head date"><b>{{ x.label }}</b><b>{{ x.week|nf }}</b><p>{{ s.weeks.sub }}</p></div>{{ maps.weeks[loop.index0] }}<div class="under"><h3>{{ s.weeks.chart }}</h3>{{ columns[loop.index0] }}{{ p.key() }}</div>{{ close(s.weeks) }}{% endfor %}
+{% for shown in [False, True] %}{{ open(s.needs) }}<div class="whole one"><b>~{{ n.people_k }}</b><span>{{ s.needs.people }}</span></div><h3 class="h">{{ s.needs.bars }}</h3><div class="bars fund big{{ ' pick' if shown else '' }}">{% for x in n.raw.needs %}<span class="lab{% if loop.first %} hot{% endif %}">{{ x.name }}</span><div class="row{% if loop.first %} hot{% endif %}"><div class="bar" style="width:{{ '%.1f'|format(x.value / n.raw.needs[0].value * 78) }}%"><i style="background:var(--blue);width:100%"></i></div><span class="val">{{ x.value|r0 }}%</span></div>{% endfor %}</div>{{ close(s.needs) }}{% endfor %}
+{% for shown in [True, False] %}{{ open(s.funding) }}<div class="whole{{ ' pale' if shown else '' }}"><b>{{ n.funded_r }}%</b><span><div><i style="width:{{ n.funded_pct }}%"></i></div><small>{{ s.funding.all }}: ${{ n.funded_m }} million of ${{ n.required_bn }} billion</small></span></div><div class="bars fund{{ ' pick' if shown else '' }}">{% for x in sectors %}<span class="lab{% if x.name.startswith('Shelter') %} hot{% endif %}">{{ x.name }}</span><div class="row{% if x.name.startswith('Shelter') %} hot{% endif %}"><div class="bar track" style="width:76%"><i style="background:var(--blue);width:{{ x.pct }}%"></i></div><span class="val">{{ x.pct|r0 }}%</span></div>{% endfor %}</div>{{ close(s.funding) }}{% endfor %}
+{{ open(s.end) }}<p class="address">{{ c.link }}</p><img class="shot" src="{{ shot }}" alt="">{{ close(s.end) }}
+</body></html>

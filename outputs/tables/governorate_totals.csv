@@ -1,0 +1,44 @@
+direction,governorate,households,covered
+into,Ta'iz,25684,True
+into,Lahj,18525,True
+into,Aden,16862,True
+into,Abyan,3235,True
+into,Ma'rib,2513,True
+into,Shabwah,1297,True
+into,Al Hodeidah,1243,True
+into,Ad Dali',1015,True
+into,Hadramawt,854,True
+into,Al Maharah,716,True
+into,Al Jawf,18,True
+into,Al Bayda,5,True
+from,Ta'iz,42568,True
+from,Lahj,18818,True
+from,Al Hodeidah,7791,True
+from,Ma'rib,581,True
+from,Ad Dali',520,True
+from,Ibb,309,False
+from,Hadramawt,235,True
+from,Al Bayda,174,True
+from,Al Jawf,148,True
+from,Dhamar,143,False
+from,Aden,111,True
+from,Shabwah,105,True
+from,Hajjah,92,False
+from,Sana'a City,84,False
+from,Sana'a,70,False
+from,Amran,62,False
+from,Raymah,58,False
+from,Al Mahwit,40,False
+from,Abyan,31,True
+from,Sa'dah,20,False
+from,Al Maharah,7,True
+into,Al Mahwit,,False
+into,Amran,,False
+into,Dhamar,,False
+into,Hajjah,,False
+into,Ibb,,False
+into,Raymah,,False
+into,Sa'dah,,False
+into,Sana'a,,False
+into,Sana'a City,,False
+into,Socotra,0,True

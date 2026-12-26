@@ -1,0 +1,12 @@
+{
+  "author": "",
+  "link": "op27.github.io/yemen-displacement-map",
+  "created": "Data retrieved 26 December 2026 (UTC).",
+  "sources": "IOM DTM Yemen, Rapid Displacement Tracking, 1 January–{{ n.last_day }} 2026, on HDX (CC BY); based on OCHA Financial Tracking Service (FTS), {{ n.funding_day }} 2026, fts.unocha.org/plans/1520/summary; European Commission (DG ECHO), Yemen page, 2 December 2026 (CC BY 4.0); FEWS NET, Yemen Key Message Update, November 2026. Governorates: geoBoundaries, © OpenStreetMap contributors (ODbL). Countries: Natural Earth.",
+  "notices": "",
+  "disclaimer": "The boundaries and names shown do not imply official endorsement or acceptance.",
+  "independent": "Independent product based on open data; not a United Nations publication.",
+  "coverage": "Not a national total. IOM's tracking covers only the southern areas run by the Internationally Recognized Government. {{ n.conflict }}% of the households moved for conflict reasons.",
+  "sector_names": {"Camp Coordination & Camp Management": "Camp coordination", "Shelter and NFI": "Shelter and household items", "Food Security and Agriculture": "Food and agriculture", "WASH, Sanitation and Hygiene": "Water and sanitation",
+    "Multipurpose Cash": "Cash support", "Refugees and Migrants Multisector": "Refugees and migrants"}
+}

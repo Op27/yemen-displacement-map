@@ -1,0 +1,45 @@
+{
+  "country": "YEMEN",
+  "title": "Displacement in 2026",
+  "meta": ["Interactive dashboard", "1 January–{{ n.last_day }} 2026"],
+  "tabs": ["Displacement", "Needs and funding"],
+  "key_figures": [
+    {"value": "{{ n.hh }}", "label": "households displaced at least once since 1 January (IOM)"},
+    {"value": "~{{ n.people_k }}", "label": "people, at six per household (estimate)"},
+    {"value": "{{ n.after_share }}%", "label": "of these households were displaced after {{ n.turn_day }}"},
+    {"value": "{{ n.funded_r }}%", "label": "of the 2026 response plan is funded (OCHA FTS)"}
+  ],
+  "curve": {"title": "Nine in ten of these households were displaced after {{ n.turn_day }}", "sub": "Households displaced at least once since 1 January 2026, by date of displacement"},
+  "weekly": {"title": {"into": "The worst week was {{ n.peak_week }}. Arrivals: Ta'iz first, then Lahj and Aden", "from": "The worst week was {{ n.peak_week }}. Departures: Ta'iz first, then Lahj and Ta'iz"}, "sub": "Households by week of displacement. Select a week",
+             "note": "Reports come in late, so the most recent weeks are likely to rise."},
+  "map": {"title": "Where people moved, week by week", "into": "Arrived in", "from": "Left from", "nocover": "Arrivals not tracked here", "rest": "Other governorates", "note": "Totals by governorate, not places. Arrivals include moves within a governorate. The map shows governorates with at least 1% of the week's households."},
+  "totals": {"title": "More than eight in ten households moved into or within Ta'iz, Lahj and Aden", "sub": "Households displaced at least once, 1 January–{{ n.last_day }} 2026. About half ({{ n.within }}%) stayed within their own governorate"},
+  "displaced": {"title": "Shelter is the need reported most", "sub": "Share of the displaced households by need, 1 January–{{ n.last_day }} 2026 (IOM)"},
+  "funding": {"title": "A quarter of the plan is funded. For shelter it is {{ n.shelter_pct }}%", "sub": "Share of the 2026 response plan received by sector, {{ n.funding_day }} 2026. Sectors asking for at least $40 million",
+              "note": "The whole plan asks for ${{ n.required_bn }} billion and has received ${{ n.funded_m }} million, which leaves ${{ n.gap_bn }} billion. Money not yet tied to one sector is in the total only."},
+  "needs": {"title": "The displacement adds to wide need", "sub": "All people in Yemen, 2026",
+            "rows": [["{{ n.need_m }} million", "people need humanitarian assistance and protection"], ["{{ n.food_m }} million", "people face acute food insecurity, at crisis level or worse"], ["{{ n.idps_m }} million", "people are internally displaced in total, including from earlier years (estimate)"]],
+            "src": "Response plan 2026 and European Commission, as published by the Commission on 2 December 2026."},
+  "famine": {"title": "Ta'iz City faces a risk of Famine", "text": "FEWS NET reported in November that a risk of Famine (IPC Phase 5) persists in Ta'iz City. The European Commission gives the period as February to May 2027, if siege conditions tighten and last. This is a warning about what could happen, not a finding that Famine is taking place."},
+  "refs": {"title": "Sources and methods", "reported": "What each source reported", "reported_sub": "Each row keeps its own source, area and period. The figures are not added up or merged", "methods": "Data and methods", "head": ["Topic", "Figure", "Source", "Area", "Period"]},
+  "source_rows": [
+    ["Newly displaced, 2026", "{{ n.people }}", "IOM, households times six", "Southern areas covered", "1 January–{{ n.last_day }}, all causes", "iom"],
+    ["", "{{ n.fews }}", "IOM, quoted by FEWS NET", "Escalation in western Yemen", "to 25 November", "displaced_fews"],
+    ["", "more than {{ n.echo }}", "European Commission", "Yemen", "since September", "displaced_echo"],
+    ["Displaced in all", "{{ n.idps_m }} million", "European Commission", "Yemen", "2026, all years together", "idps_total"],
+    ["People in need", "{{ n.need_m }} million", "Response plan 2026, quoted by the European Commission", "Yemen", "2026", "people_need"],
+    ["Acute food insecurity", "{{ n.food_m }} million", "Response plan 2026, quoted by the European Commission", "Yemen", "2026", "food_insecure"],
+    ["Response plan funded", "{{ n.funded_pct }}%", "OCHA Financial Tracking Service", "Yemen", "{{ n.funding_day }}", "fts"]
+  ],
+  "methods": {"rows": [
+    ["Displacement", "IOM's Rapid Displacement Tracking: interviews with key informants in the areas it covers. It counts new movements, not the number of people displaced today, and does not show whether a household had moved before.", [["IOM DTM Yemen on HDX", "https://data.humdata.org/dataset/yemendisplacement-daily-tracking-idps-returnees-iom-dtm_2026"]]],
+    ["Weeks", "Weeks run from Sunday to Saturday and use the date of displacement in IOM's file of {{ n.last_day }}. Reports come in late, so recent weeks may still rise. IOM's weekly summaries use first reports, so single weeks differ there.", []],
+    ["People", "IOM's summaries give people as households times six. The number of people is therefore an estimate, and households come first here.", []],
+    ["Needs", "IOM's file counts every household under exactly one need.", []],
+    ["Second count", "The Yemeni government's Executive Unit for displacement camps published a separate count for 1–18 September: {{ n.unit_total }} families. IOM's file has {{ n.iom18_total }} households for the same days. Ta'iz ({{ n.unit_taiz }} and {{ n.iom18_taiz }}) and Lahj ({{ n.unit_lahj }} and {{ n.iom18_lahj }}) are close; Aden is not ({{ n.unit_aden }} and {{ n.iom18_aden }}). The report does not say how the Unit counts.", [["Anadolu Agency on ANews, 20 September 2026", "https://www.anews.com.tr/middle-east/2026/09/20/nearly-147000-yemenis-displaced-in-september-amid-escalating-fighting-government-says"]]],
+    ["Funding", "OCHA's plan page: money received plus transfers within the plan, less money moved out.", [["FTS plan page", "https://fts.unocha.org/plans/1520/summary"]]],
+    ["Boundaries", "Governorates from OpenStreetMap (2017) through geoBoundaries. They differ in places from OCHA's own.", [["geoBoundaries", "https://www.geoboundaries.org/"]]],
+    ["Not shown", "Front lines, areas of control, districts, routes, sites for displaced people and personal data.", []],
+    ["Code", "Scripts, tables and maps for this page.", [["github.com/Op27/yemen-displacement-map", "https://github.com/Op27/yemen-displacement-map"]]]
+  ]}
+}
